@@ -487,11 +487,12 @@
             whoami: function () {
                 return [
                     ['Prem Kumar Sharma', 'acc'],
-                    '  Research Associate (AI Engineer) @ Precog, IIIT Hyderabad',
+                    '  MS by Research (CSE) @ IIIT Hyderabad',
+                    '  Building SARAL AI @ Precog Lab',
                     '  Ex-research @ IIT Bombay · Ex-GenAI Engineer @ LOQO AI',
                     "  IIT Madras BS '25 · Minor: Economics & Finance",
-                    '  Mentor · Creator @insightbyprem (6.9K+ subs, 1.4M+ views)',
-                    '  Based in Patna, Bihar, India'
+                    '  Mentor · Creator @insightbyprem (7.5K subs, 1.7M+ views)',
+                    '  Based in Hyderabad, India'
                 ];
             },
             experience: function () {
@@ -500,17 +501,18 @@
                     '  2026–now    Research Associate @ Precog, IIIT Hyderabad',
                     '  2026–now    Mentor @ Geekashram',
                     '  2025–now    AI Strategy Consultant @ Thundergits',
+                    '  2025–now    Digital Content Creator @ YouTube',
                     '  2025–2026   Project Associate @ IIT Bombay (ANRF-PAIR)',
-                    '  2025–2026   Digital Content Creator @ YouTube',
                     '  2024–2025   Generative AI Engineer @ LOQO AI'
                 ];
             },
             research: function () {
                 return [
-                    ['Now @ Precog, IIIT Hyderabad:', 'acc'],
+                    ['Now @ IIIT Hyderabad:', 'acc'],
+                    '  · MS by Research in Computer Science & Engineering',
                     '  · Advisor: Prof. Ponnurangam Kumaraguru (PK)',
-                    '  · Grounded, production-ready AI systems',
-                    '  · National-scale AI initiatives',
+                    '  · Building SARAL AI @ Precog Lab',
+                    '  · RAG systems, AI agents and grounded answers',
                     ['Previously @ IIT Bombay:', 'acc'],
                     '  · Deepfake detection in biometric fingerprints',
                     '  · Wavelet transforms & time-frequency analysis',
@@ -723,8 +725,8 @@
     }
 
     var ROLES = [
-        'Research Associate @ IIIT Hyderabad',
-        'AI Engineer @ Precog',
+        'MS by Research @ IIIT Hyderabad',
+        'Building SARAL AI @ Precog Lab',
         'Ex-Research @ IIT Bombay',
         'Ex-GenAI Engineer @ LOQO AI',
         'Mentor · 2,000+ students',
