@@ -15,7 +15,7 @@ window.PremFilm = function () {
     var STEP = 1.8, CUT = 0.75, FIRST = 0.2, END = 9.4;
     var enter = function (k) { return FIRST + (k - 1) * STEP; };
     var film = $('#film'), stage = $('.film__stage'), hud = $('#hud'), reel = $('.reel');
-    var saral = $('#saral'), pin = $('.saral__pin'), sheet = $('#sheet'), contact = $('#contact'), email = $('#copy-email');
+    var saral = $('#saral'), pin = $('.saral__pin'), pinBox = $('.saral__pin > .wrap'), sheet = $('#sheet'), contact = $('#contact'), email = $('#copy-email');
     var W, H, DPR, T = 0, mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 
     var ORIGIN = [null, [0.3, 1], [0.9, 1], [0.55, 1], [0.55, 1], [0.47, 1]];
@@ -24,12 +24,23 @@ window.PremFilm = function () {
         s.g = s.fx.getContext('2d');
         return s;
     });
-    var heroMe = $('.hero__me'), bubble = $('.bubble');
+    var heroMe = $('.hero__me'), bubble = $('.bubble'), perch = 0;
 
     var sky = $('#sky'), S = sky.getContext('2d');
     function resize() {
-        W = stage.clientWidth; H = stage.clientHeight; DPR = min(window.devicePixelRatio || 1, 2);
+        var d = min(window.devicePixelRatio || 1, 2);
+        if (W === stage.clientWidth && H === stage.clientHeight && DPR === d) return; // only the address bar moved
+        W = stage.clientWidth; H = stage.clientHeight; DPR = d;
         sky.width = W * DPR; sky.height = H * DPR;
+        var probe = document.createElement('div'), root = document.documentElement; // smallest visible height
+        probe.style.cssText = 'position:absolute;visibility:hidden;height:100svh;width:1px;top:0';
+        document.body.appendChild(probe);
+        var low = probe.offsetHeight;
+        probe.remove();
+        perch = bubble.offsetTop + bubble.offsetHeight + min(W, H) * 0.15;
+        root.classList.toggle('short', low < 700);
+        root.classList.toggle('tiny', low < 600);
+        place(low);
         shots.forEach(function (s) {
             s.fx.width = W; s.fx.height = H;
             if (!s.k) return;
@@ -42,6 +53,16 @@ window.PremFilm = function () {
         });
         kick();
     }
+    // On phones the city name sits right on top of its caption, unless that would hide his face.
+    function place(low) {
+        shots.forEach(function (s) {
+            if (!s.k) return;
+            var top = s.cap.offsetTop - s.word.offsetHeight * 0.96;
+            s.word.style.setProperty('--wt', top + 'px');
+            s.word.style.visibility = W <= 820 && top < low * 0.36 ? 'hidden' : '';
+        });
+    }
+    if (document.fonts) document.fonts.ready.then(function () { W = 0; resize(); });
     // A point in the 1274 x 952 artwork, on screen.
     function at(s, x, y) { return [s.map.x + x * s.map.k, s.map.y + y * s.map.k]; }
 
@@ -237,7 +258,7 @@ window.PremFilm = function () {
         var P = [pl.x, pl.y], wide = W > 820;
         shots.forEach(function (s) {
             var k = s.k, qi = k ? clamp((T - enter(k)) / CUT) : 1, qo = k < 5 ? clamp((T - enter(k + 1)) / CUT) : 0, live = qi > 0 && qo < 1;
-            setOn(s.el, live, 'is-live');
+            setOn(s.el, live, 'is-live'); setOn(s.el, !live, 'is-past');
             if (!live) { if (k) setOn(s.el, false, 'is-in'); return; }
             var u = k ? clamp((T - enter(k)) / (STEP + CUT)) : 0, L = T - enter(k) - CUT, tr = '', cam = '', clip = 'none', mask = 'none', z = k;
             // transitions in
@@ -299,7 +320,7 @@ window.PremFilm = function () {
     }
 
     /* ---------- SARAL AI: the plane lands and unfolds ---------- */
-    var parts = { name: $('.flow__card', saral), w1: $$('.flow__wire', saral)[0], core: $('.flow__core', saral), w2: $$('.flow__wire', saral)[1], outs: $$('.flow__out div', saral) }, landed = 0;
+    var parts = { name: $('.flow__card', saral), w1: $$('.flow__wire', saral)[0], core: $('.flow__core', saral), w2: $$('.flow__wire', saral)[1], outs: $$('.flow__out div', saral) };
     function drawSaral(p) {
         setOn(parts.name, p > 0.44); setOn(sheet, p > 0.46); setOn(parts.core, p > 0.56);
         parts.w1.style.setProperty('--w', soft(clamp((p - 0.47) / 0.1))); parts.w2.style.setProperty('--w', soft(clamp((p - 0.6) / 0.14)));
@@ -317,9 +338,9 @@ window.PremFilm = function () {
         if (Math.abs(goal - T) < 0.0004) T = goal;
         mouse.x += (mouse.tx - mouse.x) * (1 - Math.exp(-dt * 5)); mouse.y += (mouse.ty - mouse.y) * (1 - Math.exp(-dt * 5));
 
-        var inFilm = fr.bottom > 0, travel = pr.height - H, pinned = travel > H * 0.6, sp = pinned ? clamp(-pr.top / travel) : clamp((view * 0.55 - pr.top) / (view * 0.7));
-        var toSaral = clamp((H - pr.top) / H), nearSaral = pr.top < H && pr.bottom > 0 && !landed, nearEnd = cr.top < view * 0.75 && cr.bottom > 0;
-        if (pr.top < H) landed += (0); drawSaral(sp);
+        var inFilm = fr.bottom > 0, travel = pr.height - pinBox.offsetHeight, pinned = travel > H * 0.6, sp = pinned ? clamp(-pr.top / travel) : clamp((view * 0.55 - pr.top) / (view * 0.7));
+        var toSaral = clamp((H - pr.top) / H), nearEnd = cr.top < view * 0.75 && cr.bottom > 0;
+        drawSaral(sp);
 
         // where should the plane be?
         var tx, ty, ts, open = 0, gain = 10, alive = true, m = min(W, H);
@@ -330,7 +351,7 @@ window.PremFilm = function () {
         } else if (inFilm || pr.top < H) {
             var pt = plan(inFilm && pr.top >= H ? T : END + toSaral), idleHero = clamp(1 - T / 0.2);
             tx = pt[0] * W + idleHero * (sin(t * 0.8) * W * 0.09 + mouse.x * 60); ty = pt[1] * H + idleHero * (sin(t * 1.6) * H * 0.045 + mouse.y * 34); ts = pt[2] * m * (W > 820 ? 1 : 1.25);
-            if (W <= 820) { tx += idleHero * W * 0.3; ty += idleHero * H * 0.2; }
+            if (W <= 820) { tx = mix(tx, W * 0.84 + sin(t * 0.8) * W * 0.03, idleHero); ty = mix(ty, perch + sin(t * 1.6) * 9, idleHero); } // beside his head, never over the words
             tx += sin(t * 1.1) * 7; ty += cos(t * 1.7) * 6;
             if (pr.top < H * 0.5) {
                 open = soft(clamp(sp / 0.24)); var sr = sheet.getBoundingClientRect(), land = soft(clamp((sp - 0.27) / 0.18)), big = m * (W > 820 ? 0.155 : 0.2);
@@ -375,6 +396,20 @@ window.PremFilm = function () {
     $$('button', hud).forEach(function (b) {
         b.addEventListener('click', function () { scrollTo({ top: film.offsetTop + (enter(+b.getAttribute('data-go')) + CUT + 0.3) * H, behavior: 'smooth' }); });
     });
+    // Scenes load one after the other, next one first, and are decoded before they are needed.
+    function load(k) {
+        if (k > 5) return;
+        var s = shots[k], both = [s.bg, s.me];
+        s.el.classList.remove('shot--waits');
+        Promise.all(both.map(function (i) { i.loading = 'eager'; return i.decode().catch(function () {}); })).then(function () { load(k + 1); });
+    }
+    var warm = 0;
+    addEventListener('scroll', function () { // keep the next scene ready to paint
+        var k = Math.floor((T - FIRST) / STEP) + 2;
+        if (k > warm && k <= 5 && shots[k].bg.complete) { warm = k; shots[k].bg.decode().catch(function () {}); shots[k].me.decode().catch(function () {}); }
+    }, { passive: true });
+    if (document.readyState === 'complete') load(2); else addEventListener('load', function () { load(2); });
+
     resize();
     return { launch: function () { pl.launch = (performance.now() - start) / 1000; kick(); } };
 };

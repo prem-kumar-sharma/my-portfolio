@@ -4,6 +4,7 @@
     'use strict';
     var $ = function (s, c) { return (c || document).querySelector(s); };
     var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+    if (!window.PremFilm) document.documentElement.className = '';
     var cinema = document.documentElement.classList.contains('cinema');
     if (!cinema) { $('#story').removeAttribute('id'); $('.shot--bihar').id = 'story'; }
     var film = cinema ? PremFilm() : null;
@@ -85,6 +86,17 @@
         meBtn.textContent = anime ? 'Show real me' : 'Show anime me';
         meBtn.setAttribute('aria-pressed', String(anime));
     });
+
+    /* The film shows one caption at a time; screen readers get all five as plain text */
+    if (cinema) (function () {
+        var text = document.createElement('div');
+        text.className = 'sr';
+        $$('.cap').forEach(function (c) {
+            $$('.cap__when, h3, p:not(.cap__when):not(.viz p)', c).forEach(function (el) { var n = el.cloneNode(true); n.className = ''; text.appendChild(n); });
+            c.setAttribute('aria-hidden', 'true');
+        });
+        $('#film').appendChild(text);
+    })();
 
     /* Things that arrive when you reach them */
     if (cinema) (function () {
@@ -196,6 +208,10 @@
                 });
                 t.addEventListener('pointermove', function (e) { if (held) held.pointA = spot(e); });
                 var drop = function () { if (held) M.Composite.remove(world, held); held = null; t.classList.remove('held'); };
+                t.addEventListener('click', function () { // a tap makes it jump
+                    M.Body.setVelocity(t.body, { x: (Math.random() - 0.5) * 9, y: -13 });
+                    M.Body.setAngularVelocity(t.body, (Math.random() - 0.5) * 0.35);
+                });
                 t.addEventListener('pointerup', drop);
                 t.addEventListener('pointercancel', drop);
             });
