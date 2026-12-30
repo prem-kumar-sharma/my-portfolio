@@ -17,6 +17,8 @@
     <link rel="icon" type="image/webp" href="img/prem-head.webp">
     <link rel="preload" href="fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script>/* the film needs motion; without it the page is a plain illustrated story */
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.CSS && CSS.supports('height', '100svh')) document.documentElement.className = 'cinema';</script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -53,9 +55,14 @@
         <a href="https://topmate.io/prem_kumar_sharma" target="_blank" rel="noopener" class="btn">Book a 1:1 call</a>
     </div>
 
+    <canvas class="sky" id="sky" aria-hidden="true"></canvas>
     <main id="main">
-        <section class="hero" id="top">
-            <div class="hero__rays" aria-hidden="true"></div>
+        <section class="film" id="film">
+            <span class="mark" id="story"></span>
+            <div class="film__stage" id="top">
+                <div class="shot shot--hero" data-shot="0">
+                    <div class="shot__cam hero">
+                        <canvas class="shot__fx" aria-hidden="true"></canvas>
             <div class="hero__in">
                 <div class="bubble">
                     <h1>Hi, I’m Prem!</h1>
@@ -66,17 +73,104 @@
                     <a class="btn" href="#story">Read my story</a>
                     <a class="btn btn--line" href="https://topmate.io/prem_kumar_sharma" target="_blank" rel="noopener">Book a 1:1 call</a>
                 </div>
-                <img class="hero__me" src="img/prem-wave.webp" width="980" height="1215" alt="Anime illustration of Prem waving, with a laptop under his arm" fetchpriority="high">
+                <div class="hero__me"><div class="hero__rise"><img src="img/prem-body.webp" width="980" height="1215" alt="Anime illustration of Prem waving, with a laptop under his arm" fetchpriority="high"><img class="hero__hand" src="img/prem-hand.webp" width="240" height="507" alt="" fetchpriority="high"></div></div>
+            </div>
+                    </div>
+                </div>
+                <article class="shot shot--bihar shot--sun" data-shot="1">
+                    <div class="shot__cam">
+                        <div class="shot__art"><img class="bg" src="img/film/bihar-bg.webp" srcset="img/film/bihar-bg-s.webp 1240w, img/film/bihar-bg.webp 2000w" sizes="max(100vw, 134vh)" width="2000" height="1495" alt="" decoding="async"><span class="shot__word" aria-hidden="true"><b style="--i:0">B</b><b style="--i:1">i</b><b style="--i:2">h</b><b style="--i:3">a</b><b style="--i:4">r</b></span><canvas class="shot__fx" aria-hidden="true"></canvas><img class="me" src="img/film/bihar-me.webp" srcset="img/film/bihar-me-s.webp 1240w, img/film/bihar-me.webp 2000w" sizes="max(100vw, 134vh)" width="2000" height="1495" alt="Anime Prem as a student on a rooftop at sunrise, watching a paper plane" decoding="async"></div>
+                    </div>
+                    <div class="cap">
+                        <p class="cap__when">Chapter 1: Bihar, until 2020</p>
+                        <h3>It did not start with a rank</h3>
+                        <p>I grew up in Bihar. My JEE rank was not good, and the online BS from IIT Madras was the option I had left.</p>
+                        <div aria-hidden="true"><div class="viz viz--cut"><div class="cut"><i></i><img src="img/prem-head.webp" alt="" width="34" height="34"><b></b></div><span>Cutoff</span></div></div>
+                        <p>In the qualifier exam I thought I had missed the Maths cutoff. I passed right on the boundary.</p>
+                    </div>
+                </article>
+                <article class="shot shot--patna shot--sky" data-shot="2">
+                    <div class="shot__cam">
+                        <div class="shot__art"><img class="bg" src="img/film/patna-bg.webp" srcset="img/film/patna-bg-s.webp 1240w, img/film/patna-bg.webp 2000w" sizes="max(100vw, 134vh)" width="2000" height="1495" alt="" loading="lazy" decoding="async"><span class="shot__word" aria-hidden="true"><b style="--i:0">P</b><b style="--i:1">a</b><b style="--i:2">t</b><b style="--i:3">n</b><b style="--i:4">a</b></span><canvas class="shot__fx" aria-hidden="true"></canvas><img class="me" src="img/film/patna-me.webp" srcset="img/film/patna-me-s.webp 1240w, img/film/patna-me.webp 2000w" sizes="max(100vw, 134vh)" width="2000" height="1495" alt="Anime Prem in a safety helmet at his desk, between blueprints and a laptop" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="cap">
+                        <p class="cap__when">Chapter 2: Patna, 2020 to 2025</p>
+                        <h3>Two degrees, one desk</h3>
+                        <p>I did a Diploma in Civil Engineering at Government Polytechnic Patna and the BS in Data Science from IIT Madras alongside it.</p>
+                        <div aria-hidden="true"><div class="viz viz--two"><div style="--a:12.5;--b:62.5"><i></i><span>Diploma</span></div><div style="--a:16.7;--b:87.5"><i></i><span>IIT Madras BS</span></div><p><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span></p></div></div>
+                        <p>Blueprints on one side of the desk, Python on the other. I finished the BS in April 2025, with a minor in Economics and Finance.</p>
+                    </div>
+                </article>
+                <article class="shot shot--loqo shot--leaf" data-shot="3">
+                    <div class="shot__cam">
+                        <div class="shot__art"><img class="bg" src="img/film/loqo-bg.webp" srcset="img/film/loqo-bg-s.webp 1240w, img/film/loqo-bg.webp 2000w" sizes="max(100vw, 134vh)" width="2000" height="1495" alt="" loading="lazy" decoding="async"><span class="shot__word" aria-hidden="true"><b style="--i:0">L</b><b style="--i:1">O</b><b style="--i:2">Q</b><b style="--i:3">O</b><b style="--i:4">&nbsp;</b><b style="--i:5">A</b><b style="--i:6">I</b></span><canvas class="shot__fx" aria-hidden="true"></canvas><img class="me" src="img/film/loqo-me.webp" srcset="img/film/loqo-me-s.webp 1240w, img/film/loqo-me.webp 2000w" sizes="max(100vw, 134vh)" width="2000" height="1495" alt="Anime Prem at a laptop while pages of text turn into a film strip" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="cap">
+                        <p class="cap__when">Chapter 3: LOQO AI, from home, 2024 to 2025</p>
+                        <h3>Turning words into video</h3>
+                        <p>My first full-time work in AI. I built text-to-video pipelines and multi-agent systems, and brought the time to make one piece of content down from about 5 hours to about 2.</p>
+                        <div aria-hidden="true"><div class="viz viz--hrs"><div class="was"><i></i><span>5 hours</span></div><div class="now"><i></i><span>2 hours</span></div></div></div>
+                        <p>I learned what it takes to keep an AI system running when real clients depend on it.</p>
+                    </div>
+                </article>
+                <article class="shot shot--mumbai shot--coral" data-shot="4">
+                    <div class="shot__cam">
+                        <div class="shot__art"><img class="bg" src="img/film/mumbai-bg.webp" srcset="img/film/mumbai-bg-s.webp 1240w, img/film/mumbai-bg.webp 2000w" sizes="max(100vw, 134vh)" width="2000" height="1495" alt="" loading="lazy" decoding="async"><span class="shot__word" aria-hidden="true"><b style="--i:0">M</b><b style="--i:1">u</b><b style="--i:2">m</b><b style="--i:3">b</b><b style="--i:4">a</b><b style="--i:5">i</b></span><canvas class="shot__fx" aria-hidden="true"></canvas><img class="me" src="img/film/mumbai-me.webp" srcset="img/film/mumbai-me-s.webp 1240w, img/film/mumbai-me.webp 2000w" sizes="max(100vw, 134vh)" width="2000" height="1495" alt="Anime Prem studying a glowing fingerprint in a lab while it rains over Mumbai" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="cap">
+                        <p class="cap__when">Chapter 4: IIT Bombay, Mumbai, 2025 to 2026</p>
+                        <h3>A year of asking why</h3>
+                        <p>I spent a year with Prof. Vikram M. Gadre working on deepfake detection and fingerprint matching, using wavelets to find patterns that are hard to see.</p>
+                        <div aria-hidden="true"><div class="viz viz--wave"><svg viewBox="0 0 400 70" preserveAspectRatio="none"><path class="noise" d="M0 35.5L4 41.0L8 28.9L12 39.4L16 46.7L20 39.9L24 54.7L28 22.8L32 35.0L36 24.8L40 23.7L44 31.4L48 36.7L52 39.4L56 40.7L60 63.4L64 46.0L68 14.6L72 38.6L76 28.6L80 30.8L84 55.4L88 36.4L92 14.8L96 45.0L100 37.8L104 26.7L108 30.1L112 33.8L116 41.0L120 34.8L124 39.8L128 61.0L132 24.6L136 22.1L140 26.7L144 41.6L148 15.6L152 41.0L156 3.3L160 5.3L164 17.0L168 6.1L172 9.7L176 24.6L180 30.0L184 24.5L188 22.5L192 46.9L196 38.4L200 33.9L204 56.5L208 32.5L212 49.4L216 58.3L220 51.5L224 45.3L228 57.7L232 45.8L236 44.1L240 36.9L244 65.1L248 38.5L252 58.0L256 45.1L260 34.1L264 43.6L268 36.2L272 32.5L276 11.4L280 29.1L284 39.1L288 33.6L292 40.3L296 47.2L300 33.8L304 55.0L308 10.6L312 28.1L316 2.0L320 43.8L324 35.2L328 56.7L332 30.5L336 9.4L340 52.7L344 18.8L348 19.9L352 34.1L356 44.4L360 29.5L364 38.4L368 11.4L372 58.2L376 34.7L380 36.9L384 42.9L388 37.3L392 37.7L396 22.9L400 33.5"/><path class="clean" pathLength="1" d="M0 35.0L4 34.9L8 34.9L12 34.8L16 34.7L20 34.6L24 34.4L28 34.3L32 34.1L36 34.0L40 33.9L44 33.8L48 33.8L52 33.9L56 34.1L60 34.4L64 34.8L68 35.3L72 35.9L76 36.7L80 37.5L84 38.4L88 39.3L92 40.2L96 41.0L100 41.6L104 42.0L108 42.1L112 41.9L116 41.3L120 40.3L124 38.9L128 37.1L132 35.0L136 32.6L140 30.0L144 27.3L148 24.7L152 22.4L156 20.3L160 18.7L164 17.7L168 17.3L172 17.7L176 18.8L180 20.6L184 23.0L188 26.0L192 29.5L196 33.2L200 37.0L204 40.7L208 44.2L212 47.2L216 49.7L220 51.6L224 52.8L228 53.2L232 52.8L236 51.8L240 50.2L244 48.1L248 45.6L252 43.0L256 40.2L260 37.5L264 34.9L268 32.7L272 30.8L276 29.3L280 28.2L284 27.5L288 27.3L292 27.4L296 27.8L300 28.5L304 29.3L308 30.3L312 31.3L316 32.2L320 33.2L324 34.0L328 34.7L332 35.3L336 35.7L340 36.1L344 36.3L348 36.3L352 36.3L356 36.3L360 36.2L364 36.0L368 35.9L372 35.7L376 35.5L380 35.4L384 35.3L388 35.1L392 35.1L396 35.0L400 35.0"/></svg></div></div>
+                        <p>I also helped coordinate ANRF-PAIR, a national research program with 7 partner institutes and 100+ researchers.</p>
+                    </div>
+                </article>
+                <article class="shot shot--hyderabad shot--sun" data-shot="5">
+                    <div class="shot__cam">
+                        <div class="shot__art"><img class="bg" src="img/film/hyderabad-bg.webp" srcset="img/film/hyderabad-bg-s.webp 1240w, img/film/hyderabad-bg.webp 2000w" sizes="max(100vw, 134vh)" width="2000" height="1495" alt="" loading="lazy" decoding="async"><span class="shot__word" aria-hidden="true"><b style="--i:0">H</b><b style="--i:1">y</b><b style="--i:2">d</b><b style="--i:3">e</b><b style="--i:4">r</b><b style="--i:5">a</b><b style="--i:6">b</b><b style="--i:7">a</b><b style="--i:8">d</b></span><canvas class="shot__fx" aria-hidden="true"></canvas><img class="me" src="img/film/hyderabad-me.webp" srcset="img/film/hyderabad-me-s.webp 1240w, img/film/hyderabad-me.webp 2000w" sizes="max(100vw, 134vh)" width="2000" height="1495" alt="Anime Prem walking up campus steps as research papers turn into videos and slides" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="cap">
+                        <p class="cap__when">Chapter 5: IIIT Hyderabad, 2026 to now</p>
+                        <h3>Learning to do research</h3>
+                        <p>I joined Precog Lab in July 2026 to help build SARAL AI. Now I am doing my MS by Research in Computer Science with Prof. Ponnurangam Kumaraguru.</p>
+                        <div aria-hidden="true"><div class="viz viz--path"><svg viewBox="0 0 400 74"><path pathLength="1" d="M6 44C40 4 74 6 70 40S26 66 58 58 128 2 122 34 78 70 112 60 182 10 174 40 150 66 186 54 236 34 270 36L384 36"/><path class="tip" d="M372 24l16 12-16 12"/></svg></div></div>
+                        <p>I am still figuring a lot of it out, and I share that part too.</p>
+                    </div>
+                </article>
+                <div class="reel" aria-hidden="true"><i></i><i></i></div>
+                <div class="hud" id="hud"><div class="hud__line"><i></i><img src="img/prem-head.webp" alt="" width="40" height="40"><button data-go="1"><span>Bihar</span></button><button data-go="2"><span>Patna</span></button><button data-go="3"><span>LOQO AI</span></button><button data-go="4"><span>Mumbai</span></button><button data-go="5"><span>Hyderabad</span></button></div><a href="#saral">Skip</a></div>
             </div>
         </section>
 
-        <section class="story" id="story">
-            <div class="wrap">
-                <div class="story__head">
-                    <h2>How I got here</h2>
-                    <p>Five chapters, two of them from my desk at home. The map follows along as you read.</p>
+        <section class="saral" id="saral">
+            <div class="saral__pin"><div class="wrap">
+                <h2>What I’m building now</h2>
+                <p class="lede">Most research papers are read by very few people. SARAL AI turns a paper into things more people can follow.</p>
+                <div class="flow" role="img" aria-label="A research paper goes into SARAL AI and comes out as a video, a podcast and slides">
+                    <div class="flow__card">
+                        <svg id="sheet" viewBox="0 0 106 148"><path class="pg" d="M3 3h100v141.4H3z"/><path class="ln ln--t" d="M20 21H86M32 30H74"/><path class="ln" d="M15 46H91M15 55H91M15 64H91M15 73H66M15 88H91M15 97H50"/><path class="bar" d="M24 132V118M40 132V110M56 132V121M72 132V104M88 132V113"/></svg>
+                        <strong>Research paper</strong>
+                    </div>
+                    <svg class="flow__wire" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 20H100"/></svg>
+                    <div class="flow__core"><strong>SARAL AI</strong><span>reads it, plans it, checks it</span></div>
+                    <svg class="flow__wire flow__wire--fan" viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M0 150C60 150 40 50 100 50M0 150H100M0 150C60 150 40 250 100 250"/></svg>
+                    <div class="flow__out">
+                        <div><svg viewBox="0 0 48 48"><rect x="3" y="8" width="42" height="32" rx="6" fill="#ff7a6b"/><path d="M20 17l13 7-13 7z" fill="#fff"/></svg><strong>Video</strong></div>
+                        <div><svg viewBox="0 0 48 48"><rect x="16" y="4" width="16" height="26" rx="8" fill="#ffd21f"/><path d="M9 22a15 15 0 0 0 30 0M24 37v7M16 44h16" fill="none" stroke="#17214a" stroke-width="3.5" stroke-linecap="round"/></svg><strong>Podcast</strong></div>
+                        <div><svg viewBox="0 0 48 48"><rect x="3" y="6" width="42" height="28" rx="4" fill="#8ed3ff"/><path d="M12 26v-6M20 26V14M28 26v-9M36 26V12M24 34v9M15 44h18" fill="none" stroke="#17214a" stroke-width="3.5" stroke-linecap="round"/></svg><strong>Slides</strong></div>
+                    </div>
                 </div>
-                <div class="story__grid">
+            </div></div>
+            <div class="wrap">
+                <div class="saral__foot">
+                    <p>I work on the engineering behind it with the team at Precog Lab: search that finds the right source, AI agents that carry out the steps, and checks that reject an answer when it has no citation.</p>
+                    <dl><div><dt>15,000+</dt><dd>researchers served</dd></div><div><dt>22,000+</dt><dd>papers processed</dd></div></dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="route" id="route">
+            <div class="wrap route__grid">
                     <figure class="map" id="map">
                         <svg viewBox="0 0 420 520" role="img" aria-label="Route map. Prem starts in Bihar and studies in Patna, with the IIT Madras BS online from Chennai and LOQO AI remotely from New Delhi. He then moves to Mumbai for IIT Bombay and to Hyderabad for IIIT Hyderabad.">
                             <defs>
@@ -101,77 +195,9 @@
                         </svg>
                         <figcaption><span class="key key--move">I moved here</span><span class="key key--online">From home, online</span></figcaption>
                     </figure>
-                    <div class="chapters">
-                    <article class="chapter chapter--sun" id="chapter-1" data-chapter="1">
-                        <img class="chapter__img" src="img/story-bihar.webp" width="1274" height="952" alt="Anime Prem as a student on a rooftop at sunrise, watching a paper plane" decoding="async">
-                        <div class="chapter__box">
-                            <p class="chapter__when">Chapter 1: Bihar, until 2020</p>
-                            <h3>It did not start with a rank</h3>
-                            <p>I grew up in Bihar. My JEE rank was not good, and the online BS from IIT Madras was the option I had left.</p><p>In the qualifier exam I thought I had missed the Maths cutoff. I passed right on the boundary.</p>
-                        </div>
-                    </article>
-                    <article class="chapter chapter--sky" id="chapter-2" data-chapter="2">
-                        <img class="chapter__img" src="img/story-patna.webp" width="1274" height="952" alt="Anime Prem in a safety helmet at his desk, between blueprints and a laptop" loading="lazy" decoding="async">
-                        <div class="chapter__box">
-                            <p class="chapter__when">Chapter 2: Patna, 2020 to 2025</p>
-                            <h3>Two degrees, one desk</h3>
-                            <p>I did a Diploma in Civil Engineering at Government Polytechnic Patna and the BS in Data Science from IIT Madras alongside it.</p><p>Blueprints on one side of the desk, Python on the other. I finished the BS in April 2025, with a minor in Economics and Finance.</p>
-                        </div>
-                    </article>
-                    <article class="chapter chapter--leaf" id="chapter-3" data-chapter="3">
-                        <img class="chapter__img" src="img/story-loqo.webp" width="1274" height="952" alt="Anime Prem at a laptop while pages of text turn into a film strip" loading="lazy" decoding="async">
-                        <div class="chapter__box">
-                            <p class="chapter__when">Chapter 3: LOQO AI, from home, 2024 to 2025</p>
-                            <h3>Turning words into video</h3>
-                            <p>My first full-time work in AI. I built text-to-video pipelines and multi-agent systems, and brought the time to make one piece of content down from about 5 hours to about 2.</p><p>I learned what it takes to keep an AI system running when real clients depend on it.</p>
-                        </div>
-                    </article>
-                    <article class="chapter chapter--coral" id="chapter-4" data-chapter="4">
-                        <img class="chapter__img" src="img/story-mumbai.webp" width="1274" height="952" alt="Anime Prem studying a glowing fingerprint in a lab while it rains over Mumbai" loading="lazy" decoding="async">
-                        <div class="chapter__box">
-                            <p class="chapter__when">Chapter 4: IIT Bombay, Mumbai, 2025 to 2026</p>
-                            <h3>A year of asking why</h3>
-                            <p>I spent a year with Prof. Vikram M. Gadre working on deepfake detection and fingerprint matching, using wavelets to find patterns that are hard to see.</p><p>I also helped coordinate ANRF-PAIR, a national research program with 7 partner institutes and 100+ researchers.</p>
-                        </div>
-                    </article>
-                    <article class="chapter chapter--sun" id="chapter-5" data-chapter="5">
-                        <img class="chapter__img" src="img/story-hyderabad.webp" width="1274" height="952" alt="Anime Prem walking up campus steps as research papers turn into videos and slides" loading="lazy" decoding="async">
-                        <div class="chapter__box">
-                            <p class="chapter__when">Chapter 5: IIIT Hyderabad, 2026 to now</p>
-                            <h3>Learning to do research</h3>
-                            <p>I joined Precog Lab in July 2026 to help build SARAL AI. Now I am doing my MS by Research in Computer Science with Prof. Ponnurangam Kumaraguru.</p><p>I am still figuring a lot of it out, and I share that part too.</p>
-                        </div>
-                    </article>
-                        <aside class="next">
-                            <h3>To be continued</h3>
-                            <p>Next chapter: writing my first research paper. I hope to publish it in 2027.</p>
-                        </aside>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="saral" id="saral">
-            <div class="wrap">
-                <h2>What I’m building now</h2>
-                <p class="lede">Most research papers are read by very few people. SARAL AI turns a paper into things more people can follow.</p>
-                <div class="flow" role="img" aria-label="A research paper goes into SARAL AI and comes out as a video, a podcast and slides">
-                    <div class="flow__card">
-                        <svg viewBox="0 0 120 150"><path class="pg" d="M10 6h72l28 28v110H10z"/><path class="fold" d="M82 6v28h28z"/><path class="ln" d="M26 48h44M26 66h68M26 80h68M26 94h50"/><path class="bar" d="M30 130v-16M46 130v-24M62 130v-12M78 130v-20"/></svg>
-                        <strong>Research paper</strong>
-                    </div>
-                    <svg class="flow__wire" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 20H100"/></svg>
-                    <div class="flow__core"><strong>SARAL AI</strong><span>reads it, plans it, checks it</span></div>
-                    <svg class="flow__wire flow__wire--fan" viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M0 150C60 150 40 50 100 50M0 150H100M0 150C60 150 40 250 100 250"/></svg>
-                    <div class="flow__out">
-                        <div><svg viewBox="0 0 48 48"><rect x="3" y="8" width="42" height="32" rx="6" fill="#ff7a6b"/><path d="M20 17l13 7-13 7z" fill="#fff"/></svg><strong>Video</strong></div>
-                        <div><svg viewBox="0 0 48 48"><rect x="16" y="4" width="16" height="26" rx="8" fill="#ffd21f"/><path d="M9 22a15 15 0 0 0 30 0M24 37v7M16 44h16" fill="none" stroke="#17214a" stroke-width="3.5" stroke-linecap="round"/></svg><strong>Podcast</strong></div>
-                        <div><svg viewBox="0 0 48 48"><rect x="3" y="6" width="42" height="28" rx="4" fill="#8ed3ff"/><path d="M12 26v-6M20 26V14M28 26v-9M36 26V12M24 34v9M15 44h18" fill="none" stroke="#17214a" stroke-width="3.5" stroke-linecap="round"/></svg><strong>Slides</strong></div>
-                    </div>
-                </div>
-                <div class="saral__foot">
-                    <p>I work on the engineering behind it with the team at Precog Lab: search that finds the right source, AI agents that carry out the steps, and checks that reject an answer when it has no citation.</p>
-                    <dl><div><dt>15,000+</dt><dd>researchers served</dd></div><div><dt>22,000+</dt><dd>papers processed</dd></div></dl>
+                <div class="next">
+                    <h2>To be continued</h2>
+                    <p>Next chapter: writing my first research paper. I hope to publish it in 2027.</p>
                 </div>
             </div>
         </section>
@@ -399,12 +425,13 @@
             <div class="wrap">
                 <div class="kit__grid">
                     <figure class="me">
-                        <div class="me__frame"><img id="me-img" src="MYPIC.webp" width="1302" height="1225" alt="Photo of Prem at his laptop" loading="lazy"></div>
+                        <div class="me__frame" id="me-frame"><img src="MYPIC.webp" width="1302" height="1225" alt="Photo of Prem at his laptop" loading="lazy"><img class="me__anime" src="img/prem-wave.webp" width="980" height="1215" alt="" loading="lazy"><i class="me__flash" aria-hidden="true"></i></div>
                         <figcaption><button class="btn btn--small btn--line" id="me-btn" aria-pressed="false">Show anime me</button></figcaption>
                     </figure>
                     <div>
                         <h2>What’s in my bag</h2>
-                        <dl class="skills">
+                        <div class="bag" id="bag" hidden></div>
+                        <dl class="skills" id="skills-list">
                     <div><dt>Languages</dt><dd>Python, SQL, JavaScript, Java</dd></div>
                     <div><dt>GenAI &amp; LLMs</dt><dd>Fine-Tuning (LoRA, QLoRA), RAG, LLM Evaluation, GPT-4/5, Gemini, LLaMA, BERT, T5, Stable Diffusion, Flux, ElevenLabs</dd></div>
                     <div><dt>Agentic AI</dt><dd>Multi-Agent Orchestration, Tool-Using LLMs, MCP, Claude Code, CrewAI, LangChain, Autonomous Pipelines</dd></div>
@@ -508,6 +535,7 @@
     </div>
 
     <dialog class="lightbox" id="lightbox"><img src="" alt="" id="lightbox-img"><button class="btn btn--small" id="lightbox-close">Close</button></dialog>
-    <script src="app.js" defer></script>
+    <script src="film.js" defer></script>
+    <script src="app.js" defer onerror="document.documentElement.className=''"></script>
 </body>
 </html>
